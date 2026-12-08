@@ -1,9 +1,9 @@
 #!/bin/bash
 # build-calamares-modules.sh: builds Calamares' packagechooserq module (the
 # QML page the Steamify page runs in) for the ISO. CachyOS's
-# cachyos-calamares-next leaves it out of its own build, so it's built here,
+# cachyos-calamares leaves it out of its own build, so it's built here,
 # out of tree, from CachyOS's Calamares source against the installed
-# cachyos-calamares-next, and installed into airootfs. Run as root in the
+# cachyos-calamares, and installed into airootfs. Run as root in the
 # build container, before buildiso.sh: the package comes from the same repos
 # at the same time as the ISO's, so the module matches the ISO's Calamares.
 # Records the version it was built for next to it (calamares-online.sh
@@ -13,7 +13,7 @@ cd "$(dirname "$0")"
 dest=archiso/airootfs/usr/lib/calamares/modules/packagechooserq
 src_url=https://github.com/CachyOS/cachyos-calamares/archive/refs/heads/cachyos.tar.gz
 
-pacman -S --needed --noconfirm cachyos-calamares-next cmake extra-cmake-modules \
+pacman -S --needed --noconfirm cachyos-calamares cmake extra-cmake-modules \
     qt6-declarative qt6-tools qt6-svg kcoreaddons yaml-cpp base-devel patch >/dev/null
 work="$(mktemp -d)"
 mkdir -p "$work/src" "$work/cmake"
@@ -46,6 +46,6 @@ cmake -S "$work/src" -B "$work/build" -DCMAKE_BUILD_TYPE=Release > "$work/cmake.
 make -s -C "$work/build" -j"$(nproc)"
 install -Dm755 "$work/build/packagechooserq/libcalamares_viewmodule_packagechooserq.so" "$dest/libcalamares_viewmodule_packagechooserq.so"
 install -Dm644 "$work/build/packagechooserq/module.desc" "$dest/module.desc"
-pacman -Q cachyos-calamares-next | cut -d' ' -f2 > "$dest/built-for"
+pacman -Q cachyos-calamares | cut -d' ' -f2 > "$dest/built-for"
 rm -rf "$work"
-echo "packagechooserq built for cachyos-calamares-next $(cat "$dest/built-for")."
+echo "packagechooserq built for cachyos-calamares $(cat "$dest/built-for")."

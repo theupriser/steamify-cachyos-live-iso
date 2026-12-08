@@ -20,7 +20,7 @@ Tick items off as they are done; the newest entries are at the top of each list.
 - [ ] **Build badge, the other states**: succeeded was seen (`v2.9.6-260930`). Failed, cancelled and a build superseded by a
       newer one haven't been seen; a crashed runner leaves the badge on "running".
 - [ ] **Check with the CachyOS team** whether the installer branding and the ISO file name are fine with them.
-- [ ] **Drop the Boost 1.91 workaround** in `steamify-prepare.sh` once `cachyos-calamares-next` is rebuilt against the repos' Boost.
+- [ ] **Drop the Boost 1.91 workaround** in `steamify-prepare.sh` once `cachyos-calamares` is rebuilt against the repos' Boost.
 
 ## Done
 
@@ -61,7 +61,7 @@ Tick items off as they are done; the newest entries are at the top of each list.
 - [x] **Steamify Summary** (2026-09-28): an unordered list of the chosen items' names plus "Starts in gaming mode/the
       desktop" (`patches/packagechooserq-steamify-summary.patch`), with `items.json` written by the launcher.
 - [x] **packagechooserq built with the ISO** (2026-09-28): `build-calamares-modules.sh` builds it against the current
-      `cachyos-calamares-next` (no prebuilt `.so` in git), with `built-for`; `calamares-online.sh` leaves the Steamify
+      `cachyos-calamares` (no prebuilt `.so` in git), with `built-for`; `calamares-online.sh` leaves the Steamify
       page out when the Calamares it runs differs (the step then installs everything on).
 - [x] **Steamify 2.6.0** released (`--defaults`, install-time mode).
 - [x] **Live session** (VM, `--fremont`): Vapor look and layout (Steam Deck wallpaper) at the live login; the power-off

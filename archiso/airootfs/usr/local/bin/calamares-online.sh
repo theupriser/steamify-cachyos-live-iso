@@ -32,7 +32,9 @@ main() {
     local ISO_VERSION="$(cat /etc/version-tag)"
     echo "USING ISO VERSION: ${ISO_VERSION}"
 
-    sudo pacman -Sy --noconfirm cachyos-calamares-next
+    # NOTE: in order to keep both releases working, we need to bump with -next postfix for both
+    # calamares and installer libs
+    sudo pacman -Sy --noconfirm cachyos-calamares cachyos-installer-libs
     # The installer's window title ("%1 Installer") and welcome text use the
     # branding's productName; the reinstall above restored CachyOS's.
     sudo sed -i 's/^\(    productName: *\)CachyOS$/\1CachyOS with Steamify/' \
@@ -108,17 +110,17 @@ EOF
     # Steamify: its page (packagechooserq@steamifypage, right after the
     # packages page) and its step (modules/shellprocess_steamify.conf) before
     # the installer cleans up after itself.
-    # The page's module is built for one cachyos-calamares-next
+    # The page's module is built for one cachyos-calamares
     # (build-calamares-modules.sh); the pacman -Sy above may have brought
     # another, which it might not load in ("Initialization Failed" blocks the
     # installer). Then leave the page out: the step installs the page's
     # default, everything on.
     local built installed
     built="$(cat /usr/lib/calamares/modules/packagechooserq/built-for 2>/dev/null)"
-    installed="$(pacman -Q cachyos-calamares-next | cut -d' ' -f2)"
+    installed="$(pacman -Q cachyos-calamares | cut -d' ' -f2)"
     local page=(-e 's/^  - netinstall$/&\n  - packagechooserq@steamifypage/')
     if [[ -z "$built" || "$built" != "$installed" ]]; then
-        echo "Steamify page left out: built for cachyos-calamares-next ${built:-?}, running $installed." >> "$log"
+        echo "Steamify page left out: built for cachyos-calamares ${built:-?}, running $installed." >> "$log"
         page=()
     fi
     sudo sed -i -e 's/^- id:       cleanup_calamares$/- id:       steamifypage\n  module:   packagechooserq\n  config:   packagechooserq_steamifypage.conf\n\n- id:       steamify\n  module:   shellprocess\n  config:   shellprocess_steamify.conf\n\n&/' \

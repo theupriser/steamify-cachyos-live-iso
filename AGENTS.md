@@ -16,7 +16,7 @@ don't fit a skill's step-by-step flow.
 
 - Verify a module is actually installed (`ls /usr/lib/calamares/modules`)
   before writing QML/config for it. A `.conf` file existing is not proof —
-  CachyOS's own `cachyos-calamares-next` build explicitly skips
+  CachyOS's own `cachyos-calamares` build explicitly skips
   `packagechooserq` (`-DSKIP_MODULES=...`).
 - Read a module's *actual* logged global-storage writes (Calamares debug
   log, `-D6`), not its UI label text, to know what a `mode`/`method` really
