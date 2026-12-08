@@ -16,7 +16,6 @@ iso_application="Steamify CachyOS Live (based on CachyOS)"
 # from the tag: steamify-cachyos-2.9.6-dev-260930-x86_64.iso). Built by hand, without a tag: local.
 iso_version="${STEAMIFY_ISO_VERSION:-local}"
 install_dir="arch"
-buildmodes=('iso')
 ## GRUB
 bootmodes=('bios.syslinux' 'uefi.grub')
 ## systemd-boot
