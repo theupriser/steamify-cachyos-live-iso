@@ -44,7 +44,8 @@ jobs:
         id: node
         run: |
           pacman-key --init && pacman-key --populate
-          pacman -Syu --noconfirm --needed nodejs git
+          pacman -Syu --noconfirm --needed extra/nodejs git   # Arch's: CachyOS's can lag a simdjson soname bump
+          node --version
           # The caches' keys: one entry per ISO week (an exact hit saves nothing, a new week restores the old one and saves once).
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
       - name: Cache - pacman packages
