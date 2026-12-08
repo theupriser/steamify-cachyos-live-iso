@@ -123,7 +123,7 @@ jobs:
         run: |
           pacman-key --init && pacman-key --populate
           # nodejs: the actions below run in this container
-          pacman -Syu --noconfirm --needed git nodejs curl jq
+          pacman -Syu --noconfirm --needed git extra/nodejs curl jq
 
 
       - uses: actions/checkout@v4
