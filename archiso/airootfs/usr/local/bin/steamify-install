@@ -58,6 +58,10 @@ rule="$root/etc/sudoers.d/zz-steamify-install"
 [[ -n "$options" ]] || { echo "Nothing chosen on the Steamify page." > "$log"; exit 0; }
 
 install -Dm755 /usr/local/share/steamify/steamify.sh "$root/var/tmp/steamify.sh"
+# The patched gamescope the ISO carries (NVIDIA PCs without GitHub): where Steamify looks for it.
+if [[ -d /usr/local/share/steamify/gamescope ]]; then
+    mkdir -p "$root/usr/local/share/steamify" && cp -r /usr/local/share/steamify/gamescope "$root/usr/local/share/steamify/"
+fi
 printf '%s ALL=(ALL) NOPASSWD: ALL\n' "$user" > "$rule"
 chmod 440 "$rule"
 # steamify.nodownload on the live system's kernel command line (or STEAMIFY_NO_DOWNLOAD): the installed system

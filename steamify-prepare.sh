@@ -47,4 +47,19 @@ libs="$(cd "$(dirname "$0")" && pwd)/archiso/airootfs"
 curl -fsSL "https://archive.archlinux.org/packages/b/boost-libs/$boost" -o "/tmp/$boost"
 tar -xf "/tmp/$boost" -C "$libs" --wildcards 'usr/lib/libboost_*.so.1.91.0'
 rm -f "/tmp/$boost"
+# A copy of the patched gamescope for NVIDIA PCs (one build per CPU level, ~7 MB), for installs without GitHub: Steamify
+# looks for it in /usr/local/share/steamify/gamescope and checks it against its own pinned hash. The release is the one
+# this Steamify was tested with.
+gsn_ver="$(sed -n 's/^GSN_VERSION=//p' "$dest" | head -n 1)"
+if [[ -n "$gsn_ver" ]]; then
+    gdir="$(cd "$(dirname "$0")" && pwd)/archiso/airootfs/usr/local/share/steamify/gamescope"
+    rm -rf "$gdir"; mkdir -p "$gdir"
+    gurl="https://github.com/theupriser/steamify-gamescope-nvidia/releases/download/$gsn_ver"
+    curl -fsSL "$gurl/SHA256SUMS" -o "$gdir/SHA256SUMS"
+    for v in generic v3 v4 znver4; do
+        curl -fsSL "$gurl/steamify-gamescope-nvidia-$gsn_ver-$v.pkg.tar.zst" -o "$gdir/steamify-gamescope-nvidia-$gsn_ver-$v.pkg.tar.zst"
+    done
+    (cd "$gdir" && sha256sum -c SHA256SUMS) || { echo "the gamescope packages don't match their checksums" >&2; exit 1; }
+    rm -f "$gdir/SHA256SUMS"
+fi
 echo "Steamify $(grep -m1 '^VERSION=' "$dest" | cut -d= -f2) on the ISO."

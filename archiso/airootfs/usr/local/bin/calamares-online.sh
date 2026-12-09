@@ -1,6 +1,18 @@
 #!/bin/bash
 
 main() {
+    # Sync the clock before pacman runs: with a wrong RTC/system time the
+    # keyrings count as invalid (signed "in the future" / expired) and
+    # pacman fails to install or verify anything.
+    # (Typical on dual-boot PCs: Windows keeps the RTC in local time, Linux
+    # reads it as UTC.) Enabling NTP isn't enough, wait for the first sync,
+    # but don't block forever when offline.
+    sudo timedatectl set-ntp true
+    local i
+    for i in {1..30}; do
+        [[ "$(timedatectl show -p NTPSynchronized --value)" == yes ]] && break
+        sleep 1
+    done
     # Remove current keyring first, to complete initiate it
     sudo rm -rf /etc/pacman.d/gnupg
     # We are using this, because archlinux is signing the keyring often with a newly created keyring
@@ -12,10 +24,6 @@ main() {
     # Also populate the keys, before starting the Installer, to avoid above issue
     sudo pacman-key --init
     sudo pacman-key --populate archlinux cachyos
-    # Also use timedatectl to sync the time with the hardware clock
-    # There has been a bunch of reports, that the keyring was created in the future
-    # Syncing appears to fix it
-    timedatectl set-ntp true
 
     local progname="$(basename "$0")"
     local log="/home/liveuser/cachy-install.log"
